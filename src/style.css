@@ -1,0 +1,20 @@
+:root { color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+html, body { margin: 0; background: #1b1424; color: #eadcc4; font-family: ui-monospace, Menlo, monospace; -webkit-user-select: none; user-select: none; }
+main { max-width: 800px; margin: 0 auto; padding: 12px 12px 28px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+h1 { font-size: 15px; margin: 2px 0 0; letter-spacing: .06em; color: #e3a94c; }
+canvas { width: 100%; max-width: 768px; image-rendering: pixelated; image-rendering: crisp-edges; display: block; border-radius: 4px; touch-action: none; }
+#status { color: #ff8a7a; margin: 0; font-size: 13px; }
+#status:empty { display: none; }
+.time { width: 100%; max-width: 768px; display: flex; flex-direction: column; gap: 8px; }
+.row { display: flex; align-items: center; gap: 10px; }
+.clock { font-size: 20px; font-weight: 700; min-width: 96px; color: #fff3d6; }
+input[type=range] { flex: 1; accent-color: #e3a94c; height: 32px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips button, .play { background: #2c2133; border: 2px solid #5a3b4a; color: #eadcc4; border-radius: 8px; padding: 8px 10px; font: inherit; font-size: 13px; min-height: 40px; }
+.chips button.on, .play.on { background: #5a3b2b; border-color: #e3a94c; }
+.pad { display: grid; grid-template-columns: repeat(3, 62px); grid-template-rows: repeat(3, 62px); gap: 6px; touch-action: none; }
+.pad button { background: #2c2133; border: 2px solid #5a3b4a; border-radius: 12px; color: #eadcc4; font-size: 22px; touch-action: none; }
+.pad button.on { background: #5a3b2b; }
+.u { grid-column: 2; grid-row: 1; } .l { grid-column: 1; grid-row: 2; } .r { grid-column: 3; grid-row: 2; } .d { grid-column: 2; grid-row: 3; }
+.hint { font-size: 12px; margin: 0; opacity: .7; text-align: center; }

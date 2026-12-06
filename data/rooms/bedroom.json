@@ -1,0 +1,46 @@
+{
+  "id": "bedroom",
+  "name": "Your bedroom",
+  "size": [192, 176],
+  "images": {
+    "base": "assets/rooms/bedroom/base.png",
+    "emissive": "assets/rooms/bedroom/emissive.png",
+    "emissiveLamp": "assets/rooms/bedroom/emissive_lamp.png"
+  },
+  "spawn": { "x": 86, "y": 96, "dir": "down" },
+  "window": {
+    "frame": [80, 15, 32, 30],
+    "panes": [[83, 18, 94, 29], [97, 18, 108, 29], [83, 32, 94, 42], [97, 32, 108, 42]],
+    "sillY": 44,
+    "floorY": 56,
+    "center": [96, 44]
+  },
+  "solids": [
+    { "name": "back wall", "rect": [0, 0, 192, 57] },
+    { "name": "left wall", "rect": [0, 0, 8, 176] },
+    { "name": "right wall", "rect": [184, 0, 8, 176] },
+    { "name": "bottom wall", "rect": [0, 168, 192, 8] },
+    { "name": "bed", "rect": [8, 32, 40, 72] },
+    { "name": "nightstand", "rect": [47, 50, 15, 20] },
+    { "name": "bookshelf", "rect": [56, 18, 16, 44] },
+    { "name": "trash bin", "rect": [106, 57, 9, 14] },
+    { "name": "tv stand", "rect": [119, 49, 24, 19] },
+    { "name": "desk", "rect": [143, 46, 40, 27] },
+    { "name": "desk chair", "rect": [151, 61, 19, 25] },
+    { "name": "bean bag", "rect": [117, 77, 24, 13] },
+    { "name": "backpack", "rect": [159, 135, 17, 22] },
+    { "name": "laundry basket", "rect": [11, 145, 19, 20] }
+  ],
+  "occluders": [
+    { "name": "bean", "image": "assets/rooms/bedroom/occ_bean.png", "x": 114, "y": 72, "baseline": 91 },
+    { "name": "chair", "image": "assets/rooms/bedroom/occ_chair.png", "x": 151, "y": 61, "baseline": 85 },
+    { "name": "pack", "image": "assets/rooms/bedroom/occ_pack.png", "x": 159, "y": 132, "baseline": 156 }
+  ],
+  "lights": [
+    { "name": "tv", "x": 130, "y": 42, "r": 38, "color": [0.5, 0.65, 1], "intensity": 0.9 },
+    { "name": "monitor", "x": 157, "y": 35, "r": 26, "color": [0.45, 0.95, 0.95], "intensity": 0.75 },
+    { "name": "lava lamp", "x": 50, "y": 43, "r": 28, "color": [1, 0.45, 0.75], "intensity": 1 },
+    { "name": "alarm clock", "x": 57, "y": 48, "r": 7, "color": [1, 0.25, 0.2], "intensity": 0.7 },
+    { "name": "desk lamp", "x": 174, "y": 48, "r": 62, "color": [1, 0.76, 0.45], "intensity": 1.7, "eveningOnly": true }
+  ]
+}

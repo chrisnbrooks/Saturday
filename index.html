@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Saturday</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<main>
+  <h1>SATURDAY</h1>
+  <canvas id="screen" width="192" height="176"></canvas>
+  <p id="status"></p>
+  <section class="time">
+    <div class="row">
+      <span class="clock" id="clock">9:00 AM</span>
+      <input id="time" type="range" min="8" max="21" step="0.05" value="9" aria-label="Time of day">
+      <button class="play" id="play">▶ Day</button>
+    </div>
+    <div class="chips" id="chips"></div>
+  </section>
+  <div class="pad">
+    <button class="u" data-k="up" aria-label="Up">▲</button>
+    <button class="l" data-k="left" aria-label="Left">◀</button>
+    <button class="r" data-k="right" aria-label="Right">▶</button>
+    <button class="d" data-k="down" aria-label="Down">▼</button>
+  </div>
+  <p class="hint">Arrow keys or WASD on a computer · d-pad on a phone · slider moves through the day</p>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
