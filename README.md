@@ -3,7 +3,7 @@
 One lazy Saturday in the early 2000s, on one street. A small, writing-first slice-of-life game in a
 16-bit style, built in the browser.
 
-**Play the latest build:** https://chrisnbrooks.github.io/saturday/
+**Play the latest build:** https://chrisnbrooks.github.io/Saturday/
 
 **Design doc:** https://claude.ai/artifact/GRgKvVxsUTvPUVLgxNNaD1
 
