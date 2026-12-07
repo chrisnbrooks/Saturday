@@ -18,3 +18,7 @@ dialogue and descriptions, and Claude builds everything else. Explain technical 
 - **Content:** dialogue in ink (`content/ink/`), run with inkjs. Keep content engine-agnostic so a
   possible later move to Godot only rewrites code.
 - **Design doc:** https://claude.ai/artifact/GRgKvVxsUTvPUVLgxNNaD1
+- **House layout (gray box):** `tools/layout/house.py` generates `data/layout/<map>.json` (upstairs, main,
+  basement, outside) as tile grids + rooms, objects, doors/stairs (warps) and spawn points. `layout.html` +
+  `src/layout.js` let you walk it. Edit the script and rerun it; don't hand-edit the JSON. North = backyard,
+  south = street. Finished rooms (like the bedroom) will replace their gray blocks later.

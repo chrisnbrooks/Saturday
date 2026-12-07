@@ -18,3 +18,8 @@ input[type=range] { flex: 1; accent-color: #e3a94c; height: 32px; }
 .pad button.on { background: #5a3b2b; }
 .u { grid-column: 2; grid-row: 1; } .l { grid-column: 1; grid-row: 2; } .r { grid-column: 3; grid-row: 2; } .d { grid-column: 2; grid-row: 3; }
 .hint { font-size: 12px; margin: 0; opacity: .7; text-align: center; }
+/* layout (gray box) page */
+.where { margin: 0; font-size: 15px; font-weight: 700; color: #fff3d6; }
+.gold { color: #e3b75a; }
+.hint a { color: #e3a94c; }
+.layout-link { font-size: 13px; color: #e3a94c; }

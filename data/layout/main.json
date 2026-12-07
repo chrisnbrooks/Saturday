@@ -1,0 +1,498 @@
+{
+ "id": "main",
+ "name": "Main floor",
+ "tile": 16,
+ "size": [
+  50,
+  28
+ ],
+ "grid": [
+  "             #################D###################",
+  "             #====www=======#=D=#=======www==ww==#",
+  "             #====www=======#=D=#=======www==ww==#",
+  "             #...................................#",
+  "             v...................................v",
+  "             v...................................v",
+  "             v..............#....................v",
+  "             #..............#...#................#",
+  "##############..............#...#................#",
+  "#===ww=======#..................########.........#",
+  "#===ww=======#..................#======#.........#",
+  "#............D..................#======#.........#",
+  "#............#..................D......#.........v",
+  "#............#..............#...#......#.........v",
+  "#............####........####...#......#.........v",
+  "#............#===........===#...########.........#",
+  "#............#===........===....#SSS#............#",
+  "#............#..................#SSS#............#",
+  "#............#..................DSSS#............#",
+  "#............#..................#SSS#............#",
+  "#............#..............#...#...#............#",
+  "#............#..............#...#...####.......###",
+  "#............#..............#...=...====.......==#",
+  "#............#..................=...====.......==#",
+  "#............#...................................#",
+  "#............#...................................#",
+  "#............#..............#....................#",
+  "###DDDDDDDD######vvvvv############vv#######D##vv##"
+ ],
+ "rooms": [
+  {
+   "name": "Garage",
+   "rect": [
+    0,
+    8,
+    14,
+    20
+   ],
+   "tint": 7
+  },
+  {
+   "name": "Kitchen",
+   "rect": [
+    13,
+    0,
+    16,
+    15
+   ],
+   "tint": 1
+  },
+  {
+   "name": "Dining room",
+   "rect": [
+    13,
+    14,
+    16,
+    14
+   ],
+   "tint": 2
+  },
+  {
+   "name": "Back entry",
+   "rect": [
+    28,
+    0,
+    5,
+    8
+   ],
+   "tint": 6
+  },
+  {
+   "name": "Hallway",
+   "rect": [
+    28,
+    7,
+    5,
+    15
+   ],
+   "tint": 0
+  },
+  {
+   "name": "Living room",
+   "rect": [
+    32,
+    0,
+    18,
+    22
+   ],
+   "tint": 3
+  },
+  {
+   "name": "Bathroom",
+   "rect": [
+    32,
+    9,
+    8,
+    7
+   ],
+   "tint": 5
+  },
+  {
+   "name": "Stairs up",
+   "rect": [
+    32,
+    15,
+    5,
+    7
+   ],
+   "tint": 6
+  },
+  {
+   "name": "Front entry",
+   "rect": [
+    28,
+    21,
+    22,
+    7
+   ],
+   "tint": 0
+  }
+ ],
+ "labels": [
+  {
+   "text": "Garage",
+   "x": 7.0,
+   "y": 19.0,
+   "kind": "room"
+  },
+  {
+   "text": "Kitchen",
+   "x": 17,
+   "y": 12.5,
+   "kind": "room"
+  },
+  {
+   "text": "Dining room",
+   "x": 20.5,
+   "y": 25,
+   "kind": "room"
+  },
+  {
+   "text": "Back entry",
+   "x": 30.5,
+   "y": 5.2,
+   "kind": "room"
+  },
+  {
+   "text": "Hallway",
+   "x": 30.5,
+   "y": 11,
+   "kind": "room"
+  },
+  {
+   "text": "Living room",
+   "x": 42,
+   "y": 8,
+   "kind": "room"
+  },
+  {
+   "text": "Bathroom",
+   "x": 36.0,
+   "y": 13.5,
+   "kind": "room"
+  },
+  {
+   "text": "Stairs up",
+   "x": 34.5,
+   "y": 19.6,
+   "kind": "room"
+  },
+  {
+   "text": "Front entry",
+   "x": 43,
+   "y": 24.5,
+   "kind": "room"
+  }
+ ],
+ "objects": [
+  {
+   "name": "Basement door",
+   "rect": [
+    32,
+    18,
+    1,
+    1
+   ],
+   "solid": false,
+   "kind": "key"
+  },
+  {
+   "name": "Counters + stove",
+   "rect": [
+    14,
+    3,
+    10,
+    1
+   ],
+   "solid": true,
+   "kind": "furniture"
+  },
+  {
+   "name": "Fridge",
+   "rect": [
+    24,
+    3,
+    2,
+    1
+   ],
+   "solid": true,
+   "kind": "furniture"
+  },
+  {
+   "name": "Pantry",
+   "rect": [
+    14,
+    6,
+    2,
+    3
+   ],
+   "solid": true,
+   "kind": "closet"
+  },
+  {
+   "name": "Phone + answering machine",
+   "rect": [
+    25,
+    9,
+    2,
+    1
+   ],
+   "solid": true,
+   "kind": "key"
+  },
+  {
+   "name": "Kitchen table",
+   "rect": [
+    19,
+    8,
+    4,
+    3
+   ],
+   "solid": true,
+   "kind": "furniture"
+  },
+  {
+   "name": "Dining table",
+   "rect": [
+    17,
+    19,
+    7,
+    4
+   ],
+   "solid": true,
+   "kind": "furniture"
+  },
+  {
+   "name": "TV + DVD cabinet",
+   "rect": [
+    35,
+    3,
+    6,
+    1
+   ],
+   "solid": true,
+   "kind": "key"
+  },
+  {
+   "name": "Stereo",
+   "rect": [
+    42,
+    3,
+    3,
+    1
+   ],
+   "solid": true,
+   "kind": "key"
+  },
+  {
+   "name": "Couch",
+   "rect": [
+    41,
+    11,
+    6,
+    2
+   ],
+   "solid": true,
+   "kind": "furniture"
+  },
+  {
+   "name": "Armchair",
+   "rect": [
+    34,
+    7,
+    2,
+    2
+   ],
+   "solid": true,
+   "kind": "furniture"
+  },
+  {
+   "name": "Sink",
+   "rect": [
+    34,
+    12,
+    2,
+    1
+   ],
+   "solid": true,
+   "kind": "furniture"
+  },
+  {
+   "name": "Toilet",
+   "rect": [
+    37,
+    12,
+    1,
+    1
+   ],
+   "solid": true,
+   "kind": "furniture"
+  },
+  {
+   "name": "Coat closet",
+   "rect": [
+    47,
+    23,
+    2,
+    3
+   ],
+   "solid": true,
+   "kind": "closet"
+  },
+  {
+   "name": "Shoe rack",
+   "rect": [
+    38,
+    25,
+    3,
+    1
+   ],
+   "solid": true,
+   "kind": "key"
+  },
+  {
+   "name": "Car",
+   "rect": [
+    3,
+    13,
+    5,
+    8
+   ],
+   "solid": true,
+   "kind": "furniture"
+  },
+  {
+   "name": "Second fridge",
+   "rect": [
+    1,
+    11,
+    2,
+    2
+   ],
+   "solid": true,
+   "kind": "key"
+  },
+  {
+   "name": "Workbench + tools",
+   "rect": [
+    9,
+    11,
+    4,
+    2
+   ],
+   "solid": true,
+   "kind": "furniture"
+  },
+  {
+   "name": "Bikes + skateboard",
+   "rect": [
+    9,
+    16,
+    3,
+    3
+   ],
+   "solid": true,
+   "kind": "key"
+  },
+  {
+   "name": "Lawnmower",
+   "rect": [
+    10,
+    21,
+    2,
+    2
+   ],
+   "solid": true,
+   "kind": "key"
+  }
+ ],
+ "warps": [
+  {
+   "name": "Stairs up",
+   "rect": [
+    33,
+    16,
+    3,
+    2
+   ],
+   "to": "upstairs",
+   "spawn": "stairs_top"
+  },
+  {
+   "name": "Basement door",
+   "rect": [
+    32.4,
+    18,
+    0.6,
+    1
+   ],
+   "to": "basement",
+   "spawn": "stairs_bottom"
+  },
+  {
+   "name": "Back door",
+   "rect": [
+    30,
+    0,
+    1,
+    1.2
+   ],
+   "to": "outside",
+   "spawn": "back_door"
+  },
+  {
+   "name": "Front door",
+   "rect": [
+    43,
+    27.3,
+    1,
+    0.7
+   ],
+   "to": "outside",
+   "spawn": "front_door"
+  },
+  {
+   "name": "Garage door",
+   "rect": [
+    3,
+    27.3,
+    8,
+    0.7
+   ],
+   "to": "outside",
+   "spawn": "garage_door"
+  }
+ ],
+ "spawns": {
+  "stairs_top": {
+   "x": 33.7,
+   "y": 20.5,
+   "dir": "down"
+  },
+  "hall_basement": {
+   "x": 30.4,
+   "y": 18.6,
+   "dir": "right"
+  },
+  "back_door": {
+   "x": 30.5,
+   "y": 3.4,
+   "dir": "down"
+  },
+  "front_door": {
+   "x": 43.5,
+   "y": 25.4,
+   "dir": "up"
+  },
+  "garage_door": {
+   "x": 6.4,
+   "y": 24.5,
+   "dir": "up"
+  },
+  "kitchen": {
+   "x": 21,
+   "y": 12,
+   "dir": "down"
+  }
+ }
+}

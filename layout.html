@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Saturday · house layout</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<main>
+  <h1>SATURDAY · HOUSE LAYOUT (GRAY BOX)</h1>
+  <p class="where" id="where">Loading…</p>
+  <canvas id="screen" width="576" height="528"></canvas>
+  <p id="status"></p>
+  <div class="chips" id="floors"></div>
+  <div class="pad">
+    <button class="u" data-k="up" aria-label="Up">▲</button>
+    <button class="l" data-k="left" aria-label="Left">◀</button>
+    <button class="r" data-k="right" aria-label="Right">▶</button>
+    <button class="d" data-k="down" aria-label="Down">▼</button>
+  </div>
+  <p class="hint">
+    Walk through doors and onto stairs to change floors · <b class="gold">gold</b> = things with story potential ·
+    darker blocks = closets · blue = windows<br>
+    <a href="./">← Back to the bedroom build</a>
+  </p>
+</main>
+<script type="module" src="src/layout.js"></script>
+</body>
+</html>

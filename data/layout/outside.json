@@ -1,0 +1,284 @@
+{
+ "id": "outside",
+ "name": "Outside",
+ "tile": 16,
+ "size": [
+  57,
+  56
+ ],
+ "grid": [
+  "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+  "FgggggggggggggggggggggggggggggggggggggggggggggggggggggggF",
+  "FgggggggggggggggggggggggggggggggggggggggggggggggggggggggF",
+  "FgggggggggggggggggggggggggggggggggggggggggggggggggggggggF",
+  "FgggggggggggggggggggggggggggggggggggggggggggggggggggggggF",
+  "FgggggggggggggggggggggggggggggggggggggggggggggggggggggggF",
+  "FgggggggggggggggggggggggggggggggggggggggggggggggggggggggF",
+  "FgggggggggggggggggggggggggggggggggggggggggggggggggggggggF",
+  "FgggggggggggggggggggggggggggggggggggggggggggggggggggggggF",
+  "FgggggggggggggggggggggggggggggggggggggggggggggggggggggggF",
+  "FgggggggggggggggggggggggggggggggggggggggggggggggggggggggF",
+  "FgggggggggggggggggggggggggpppppppppppgggggggggggggggggggF",
+  "FgggggggggggggggggggggggggpppppppppppgggggggggggggggggggF",
+  "FgggggggggggggggggggggggggpppppppppppgggggggggggggggggggF",
+  "FgggggggggggggggggggggggggpppppppppppgggggggggggggggggggF",
+  "FgggggggggggggggggggggggggpppppppppppgggggggggggggggggggF",
+  "FgggggggggggggggggggggggggpppppppppppgggggggggggggggggggF",
+  "FgggggggggggggHHHHHHHHHHHHHHHHHDHHHHHHHHHHHHHHHHHHHgggggF",
+  "FgggggggggggggHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHgggggF",
+  "FgggggggggggggHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHgggggF",
+  "FgggggggggggggHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHgggggF",
+  "FgggggggggggggHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHgggggF",
+  "FgggggggggggggHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHgggggF",
+  "FgggggggggggggHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHgggggF",
+  "FgggggggggggggHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHgggggF",
+  "FHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHgggggF",
+  "FHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHgggggF",
+  "FHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHgggggF",
+  "FHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHgggggF",
+  "FHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHgggggF",
+  "FHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHgggggF",
+  "FHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHgggggF",
+  "FHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHFFpFFF",
+  "FHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHgggggF",
+  "FHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHgggggF",
+  "FHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHgggggF",
+  "FHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHgggggF",
+  "FHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHgggggF",
+  "FHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHgggggF",
+  "FHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHgggggF",
+  "FHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHgggggF",
+  "FHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHgggggF",
+  "FHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHgggggF",
+  "F=DDDDDDDDDD======ww===============ww==========ww==gggggF",
+  "F=DDDDDDDDDD================================D======gggggF",
+  "FpppppppppppppggggggggggggggggggggggggggggpppppgggggggggF",
+  "gpppppppppppppggggggggggggggggggggggggggggpppppgggggggggg",
+  "gpppppppppppppggggggggggggggggggggggggggggggpgggggggggggg",
+  "gpppppppppppppggggggggggggggggggggggggggggggpgggggggggggg",
+  "gpppppppppppppggggggggggggggggggggggggggggggpgggggggggggg",
+  "gpppppppppppppggggggggggggggggggggggggggggggpgggggggggggg",
+  "ppppppppppppppppppppppppppppppppppppppppppppppppppppppppp",
+  "ppppppppppppppppppppppppppppppppppppppppppppppppppppppppp",
+  "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+  "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+  "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF"
+ ],
+ "rooms": [],
+ "labels": [
+  {
+   "text": "Neighbor\u2019s fence",
+   "x": 53.2,
+   "y": 8,
+   "kind": "zone"
+  },
+  {
+   "text": "gate",
+   "x": 53.5,
+   "y": 31.3,
+   "kind": "note"
+  },
+  {
+   "text": "House",
+   "x": 32.5,
+   "y": 30,
+   "kind": "room"
+  },
+  {
+   "text": "Garage",
+   "x": 7.5,
+   "y": 34,
+   "kind": "room"
+  },
+  {
+   "text": "Patio",
+   "x": 31.5,
+   "y": 12,
+   "kind": "zone"
+  },
+  {
+   "text": "Backyard (grass)",
+   "x": 28,
+   "y": 7,
+   "kind": "zone"
+  },
+  {
+   "text": "Yard behind garage",
+   "x": 7.5,
+   "y": 21,
+   "kind": "zone"
+  },
+  {
+   "text": "Stoop",
+   "x": 49,
+   "y": 45.6,
+   "kind": "note"
+  },
+  {
+   "text": "Driveway",
+   "x": 7.5,
+   "y": 48,
+   "kind": "zone"
+  },
+  {
+   "text": "Front yard",
+   "x": 28,
+   "y": 48,
+   "kind": "zone"
+  },
+  {
+   "text": "Sidewalk",
+   "x": 28,
+   "y": 52,
+   "kind": "zone"
+  },
+  {
+   "text": "Street (later)",
+   "x": 28,
+   "y": 54.6,
+   "kind": "zone"
+  }
+ ],
+ "objects": [
+  {
+   "name": "Grill",
+   "rect": [
+    27,
+    12,
+    2,
+    2
+   ],
+   "solid": true,
+   "kind": "key"
+  },
+  {
+   "name": "Outdoor table",
+   "rect": [
+    32,
+    13,
+    4,
+    3
+   ],
+   "solid": true,
+   "kind": "furniture"
+  },
+  {
+   "name": "Garden",
+   "rect": [
+    15,
+    14,
+    10,
+    3
+   ],
+   "solid": false,
+   "kind": "garden"
+  },
+  {
+   "name": "Garden",
+   "rect": [
+    38,
+    14,
+    12,
+    3
+   ],
+   "solid": false,
+   "kind": "garden"
+  },
+  {
+   "name": "Shed",
+   "rect": [
+    3,
+    2,
+    6,
+    5
+   ],
+   "solid": true,
+   "kind": "key"
+  },
+  {
+   "name": "Swing set",
+   "rect": [
+    42,
+    3,
+    8,
+    4
+   ],
+   "solid": true,
+   "kind": "key"
+  },
+  {
+   "name": "Trash cans",
+   "rect": [
+    52,
+    36,
+    3,
+    2
+   ],
+   "solid": true,
+   "kind": "key"
+  },
+  {
+   "name": "Mailbox",
+   "rect": [
+    46,
+    49,
+    1,
+    1
+   ],
+   "solid": true,
+   "kind": "key"
+  }
+ ],
+ "warps": [
+  {
+   "name": "Back door",
+   "rect": [
+    31,
+    17,
+    1,
+    0.8
+   ],
+   "to": "main",
+   "spawn": "back_door"
+  },
+  {
+   "name": "Front door",
+   "rect": [
+    44,
+    44,
+    1,
+    0.9
+   ],
+   "to": "main",
+   "spawn": "front_door"
+  },
+  {
+   "name": "Garage door",
+   "rect": [
+    2,
+    43.8,
+    10,
+    0.9
+   ],
+   "to": "main",
+   "spawn": "garage_door"
+  }
+ ],
+ "spawns": {
+  "back_door": {
+   "x": 31.5,
+   "y": 14.6,
+   "dir": "up"
+  },
+  "front_door": {
+   "x": 44.5,
+   "y": 46.4,
+   "dir": "down"
+  },
+  "garage_door": {
+   "x": 6.4,
+   "y": 46.5,
+   "dir": "down"
+  }
+ }
+}
