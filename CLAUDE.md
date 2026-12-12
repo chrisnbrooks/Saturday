@@ -16,7 +16,10 @@ dialogue and descriptions, and Claude builds everything else. Explain technical 
 - **Rooms:** `data/rooms/<id>.json` holds solids, occluders (objects the player can walk behind),
   lights and window geometry. Keep it in sync with the art script when objects move.
 - **Content:** dialogue in ink (`content/ink/`), run with inkjs. Keep content engine-agnostic so a
-  possible later move to Godot only rewrites code.
+  possible later move to Godot only rewrites code. Christopher writes scenes in plain text; Claude converts
+  them to ink without changing his words. List every .ink file in `content/ink/files.json`.
+- **Story map:** `storymap.html` + `src/inkmap.js` parse the ink source (not compiled JSON) into a Mermaid
+  flowchart (Mermaid loads from jsdelivr). When adding new ink syntax, check the map still draws it.
 - **Design doc:** https://claude.ai/artifact/GRgKvVxsUTvPUVLgxNNaD1
 - **House layout (gray box):** `tools/layout/house.py` generates `data/layout/<map>.json` (upstairs, main,
   basement, outside) as tile grids + rooms, objects, doors/stairs (warps) and spawn points. `layout.html` +

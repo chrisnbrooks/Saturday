@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Saturday · Story map</title>
+<link rel="stylesheet" href="src/style.css">
+<style>
+  body { -webkit-user-select: text; user-select: text; }
+  main { max-width: 1100px; align-items: stretch; }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  select { flex: 1; min-width: 180px; background: #2c2133; color: #eadcc4; border: 2px solid #5a3b4a; border-radius: 8px; padding: 8px; font: inherit; font-size: 14px; min-height: 40px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; opacity: .85; }
+  .legend span::before { content: ''; display: inline-block; width: 10px; height: 10px; margin-right: 5px; border-radius: 3px; vertical-align: -1px; background: var(--c); border: 1px solid var(--b); }
+  #map { overflow: auto; background: #150f1c; border-radius: 8px; padding: 12px; min-height: 200px; -webkit-overflow-scrolling: touch; }
+  #map svg { display: block; margin: 0 auto; height: auto; }
+  #summary { font-size: 13px; margin: 0; }
+  #status { text-align: center; }
+  a { color: #e3a94c; }
+</style>
+</head>
+<body>
+<main>
+  <h1>SATURDAY · STORY MAP</h1>
+  <div class="bar">
+    <select id="scene" aria-label="Scene"></select>
+  </div>
+  <p id="summary"></p>
+  <div class="legend">
+    <span style="--c:#5a3b2b;--b:#e3a94c">scene start</span>
+    <span style="--c:#2c2133;--b:#5a3b4a">lines</span>
+    <span style="--c:#24384a;--b:#7fb2d9">choice</span>
+    <span style="--c:#5a3b4a;--b:#5a3b4a">branches rejoin</span>
+    <span style="--c:#1b1424;--b:#e3a94c">jumps to another scene</span>
+    <span style="--c:#4a1f22;--b:#ff8a7a">broken link</span>
+  </div>
+  <p id="status"></p>
+  <div id="map"></div>
+  <p class="hint">Drawn from the .ink files in content/ink. Updates whenever main is pushed. <a href="index.html">← Back to the game</a></p>
+</main>
+<script type="module" src="src/storymap.js"></script>
+</body>
+</html>

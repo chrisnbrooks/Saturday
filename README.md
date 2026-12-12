@@ -16,6 +16,7 @@ One lazy Saturday in the early 2000s, on one street. A small, writing-first slic
 | `data/rooms/` | One JSON file per room: walls and furniture you can't walk through, lights, window, things you can walk behind |
 | `assets/` | PNG art: room layers and character sprite sheets |
 | `content/ink/` | Dialogue and descriptions, written in ink |
+| `storymap.html`, `src/inkmap.js` | Story map: draws every ink scene as a flowchart |
 | `tools/art/` | Python scripts that generate the art (rerun them to regenerate any asset) |
 
 ## Running it locally
