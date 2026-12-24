@@ -81,6 +81,7 @@ export function parseInk(source, file = '') {
   }
 
   let inBlock = false;
+  let cond = null;             // inside a multi-line { - condition: text } block
   for (const raw of source.split(/\r?\n/)) {
     let line = raw;
     if (inBlock) { if (line.includes('*/')) { inBlock = false; line = line.split('*/')[1]; } else continue; }
@@ -103,6 +104,28 @@ export function parseInk(source, file = '') {
     }
     if (/^#\s*minutes:/.test(t) && scene.minutes === null && scene.nodes.length === 1 && !lastText) {
       scene.minutes = +t.match(/minutes:\s*(\d+)/)[1];
+      continue;
+    }
+
+    // Conditional blocks: each "- condition: text" is one version of the text; "}" rejoins them
+    if (cond) {
+      if (t === '}') {
+        // With no "else", none of the versions may apply, so the flow can also skip straight past
+        ends = [...new Set([...cond.outs, ...ends, ...(cond.hasElse ? [] : cond.from)])];
+        cond = null; lastText = null;
+        continue;
+      }
+      if ((m = t.match(/^-(?!>)\s*([^:]+):\s*(.*)$/))) {
+        cond.outs.push(...ends);
+        const isElse = m[1].trim() === 'else';
+        cond.hasElse ||= isElse;
+        add('cond', isElse ? 'otherwise' : preview(`if ${m[1].trim()}`, 40), cond.from);
+        if (m[2]) handleText(m[2]);
+        continue;
+      }
+    } else if (t === '{') {
+      cond = { from: ends.slice(), outs: [], hasElse: false };
+      ends = [];
       continue;
     }
 
@@ -222,6 +245,7 @@ export function toMermaid(scenes, all, only = null) {
     '  classDef stitch fill:#3a2b3f,stroke:#e3a94c,color:#fff3d6',
     '  classDef text fill:#2c2133,stroke:#5a3b4a,color:#eadcc4,text-align:left',
     '  classDef choice fill:#24384a,stroke:#7fb2d9,color:#e6f2ff',
+    '  classDef cond fill:#2f3a2c,stroke:#9dbb7a,color:#e6f2d8,stroke-dasharray:4 3',
     '  classDef gather fill:#5a3b4a,stroke:#5a3b4a',
     '  classDef fin fill:#1b1424,stroke:#8a7a90,color:#bfb0c4',
     '  classDef extern fill:#1b1424,stroke:#e3a94c,color:#e3a94c,stroke-dasharray:4 3',

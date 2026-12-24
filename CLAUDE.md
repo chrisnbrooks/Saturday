@@ -15,11 +15,23 @@ dialogue and descriptions, and Claude builds everything else. Explain technical 
   Glowing things (screens, lamps) go in `emissive.png` / `emissive_lamp.png`, drawn after lighting.
 - **Rooms:** `data/rooms/<id>.json` holds solids, occluders (objects the player can walk behind),
   lights and window geometry. Keep it in sync with the art script when objects move.
-- **Content:** dialogue in ink (`content/ink/`), run with inkjs. Keep content engine-agnostic so a
+- **Content:** dialogue in ink (`content/ink/`), run with inkjs (vendored in `vendor/inkjs/`),
+  compiled in the browser at load, so there's no compile step. Keep content engine-agnostic so a
   possible later move to Godot only rewrites code. Christopher writes scenes in plain text; Claude converts
   them to ink without changing his words. List every .ink file in `content/ink/files.json`.
 - **Story map:** `storymap.html` + `src/inkmap.js` parse the ink source (not compiled JSON) into a Mermaid
   flowchart (Mermaid loads from jsdelivr). When adding new ink syntax, check the map still draws it.
+- **Playing scenes:** `src/story.js` joins all .ink files into one story and runs it (no page code);
+  `src/dialogue.js` is the text box. `# minutes: N` tags are added up and spent when the scene ends.
+  Speaker names must be in `content/cast.json`. The game sets the ink variable `hour` when a scene starts.
+  Things to look at are listed under `interactables` in the room JSON (`scene` = ink knot, `rect` = the
+  object, `reach` = where the player's feet must be). `index.html?scene=<knot>` starts any scene directly.
+  After changing ink, run `node tools/check_ink.mjs`. `*` choices are used up for the day; use `+` in scenes
+  that can be replayed.
+- **Names:** Henry is the neighbor (older notes and chats only say "the neighbor").
+- **Known change for later:** remove the computer from the bedroom art (`tools/art/bedroom.py`, plus the
+  "monitor" light in `bedroom.json`) and replace it with something Christopher picks. The family computer is
+  in the office. Don't make the bedroom one interactable.
 - **Design doc:** https://claude.ai/artifact/GRgKvVxsUTvPUVLgxNNaD1
 - **House layout (gray box):** `tools/layout/house.py` generates `data/layout/<map>.json` (upstairs, main,
   basement, outside) as tile grids + rooms, objects, doors/stairs (warps) and spawn points. `layout.html` +

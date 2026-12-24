@@ -3,6 +3,8 @@
 import { Lighting } from './lighting.js';
 import { Player } from './player.js';
 import { createInput } from './input.js';
+import { loadScript } from './story.js';
+import { Dialogue } from './dialogue.js';
 import { DAY_START, DAY_END, clockLabel } from './timeofday.js';
 
 const PLAY_SECONDS = 60; // "▶ Day" plays the whole day in about a minute (the real day will be ~60 minutes)
@@ -23,7 +25,7 @@ async function loadRoom(id) {
 async function start() {
   const canvas = document.getElementById('screen');
   const ctx = canvas.getContext('2d');
-  const room = await loadRoom('bedroom');
+  const [room, script] = await Promise.all([loadRoom('bedroom'), loadScript()]);
   const sheet = await loadImage('assets/characters/player.png');
   const [W, H] = room.size;
   canvas.width = W; canvas.height = H;
@@ -31,19 +33,28 @@ async function start() {
   const off = document.createElement('canvas'); off.width = W; off.height = H;
   const ox = off.getContext('2d', { willReadFrequently: true });
 
+  // Glowing things are drawn after the lighting, minus the player's outline so they don't shine through you
+  const glow = document.createElement('canvas'); glow.width = W; glow.height = H;
+  const gx = glow.getContext('2d');
+
   const light = new Lighting(room);
   ox.drawImage(room.img.base, 0, 0);
   light.setGlassMask(ox.getImageData(0, 0, W, H).data);
 
   const player = new Player(room.spawn);
-  const input = createInput(document.querySelectorAll('.pad button'));
+  const talk = new Dialogue(document.getElementById('talk'), script);
+  const input = createInput(document.querySelectorAll('.pad button[data-k]'), {
+    onPress: (dir) => talk.move(dir),
+    onAction: () => act(),
+  });
+  const NO_INPUT = new Set();
 
   // time-of-day UI
   const slider = document.getElementById('time');
   const clock = document.getElementById('clock');
   const playBtn = document.getElementById('play');
   const chips = document.getElementById('chips');
-  slider.min = DAY_START; slider.max = DAY_END;
+  slider.min = DAY_START; slider.max = DAY_END; slider.step = 'any';
   const presets = [['Morning', 8.5], ['Noon', 12], ['Afternoon', 16], ['Dusk', 18.5], ['Night', 20.5]];
   chips.innerHTML = presets.map(([n, h]) => `<button data-h="${h}">${n}</button>`).join('');
   let playing = false;
@@ -62,6 +73,71 @@ async function start() {
   slider.addEventListener('input', () => setTime(+slider.value));
   setTime(+slider.value);
 
+  // --- things you can look at (listed in the room file under "interactables") ---
+  const prompt = document.getElementById('prompt');
+  const spent = document.getElementById('spent');
+  const actBtn = document.getElementById('act');
+  let near = null, promptText = '';
+  const say = (t) => { if (t !== promptText) { promptText = t; prompt.textContent = t; } };
+
+  // The object within reach that is closest to where the player is facing
+  function findNear() {
+    const fx = player.x + 10, fy = player.y + 37;
+    const [ax, ay] = { up: [0, -12], down: [0, 12], left: [-12, 0], right: [12, 0] }[player.dir];
+    let best = null, bestD = Infinity;
+    for (const o of room.interactables || []) {
+      const [x, y, w, h] = o.reach;
+      if (fx < x || fx > x + w || fy < y || fy > y + h) continue;
+      const [rx, ry, rw, rh] = o.rect;
+      const d = Math.hypot(rx + rw / 2 - fx - ax, ry + rh - fy - ay);
+      if (d < bestD) { best = o; bestD = d; }
+    }
+    return best;
+  }
+
+  function play(scene) {
+    playing = false; playBtn.classList.remove('on');
+    document.activeElement?.blur();
+    talk.start(scene, {
+      vars: { hour: +slider.value },
+      atTop: player.feetY > H * 0.62,
+      onEnd: (minutes) => {
+        if (!minutes) return;
+        slider.value = Math.min(DAY_END, +slider.value + minutes / 60);
+        setTime(+slider.value);
+        spent.textContent = `+${minutes} min`;
+        spent.classList.remove('show'); void spent.offsetWidth; spent.classList.add('show');
+      },
+    });
+  }
+
+  function act() {
+    if (talk.open) talk.advance();
+    else if (near) play(near.scene);
+  }
+  actBtn.addEventListener('click', act);
+
+  // Tap or click an object directly
+  let far = 0;
+  canvas.addEventListener('click', (e) => {
+    if (talk.open) return talk.advance();
+    const r = canvas.getBoundingClientRect();
+    const x = ((e.clientX - r.left) / r.width) * W, y = ((e.clientY - r.top) / r.height) * H;
+    const PAD = 5; // fingers are bigger than lava lamps
+    const o = (room.interactables || []).find(({ rect: [a, b, w, h] }) => x >= a - PAD && x <= a + w + PAD && y >= b - PAD && y <= b + h + PAD);
+    if (!o) return;
+    const [a, b, w, h] = o.reach, fx = player.x + 10, fy = player.y + 37;
+    if (fx >= a && fx <= a + w && fy >= b && fy <= b + h) play(o.scene);
+    else { far = 2; say(`${o.name}: walk closer`); }
+  });
+
+  // storymap.html links here with ?scene=name to try a scene in the game
+  const preview = new URLSearchParams(location.search).get('scene');
+  if (preview) {
+    if (script.has(preview)) play(preview);
+    else document.getElementById('status').textContent = `No scene called "${preview}"`;
+  }
+
   // a few stars for the night sky
   const stars = Array.from({ length: 14 }, (_, i) => [83 + ((i * 37) % 26), 18 + ((i * 53) % 13)]);
   let last = performance.now(), sinceRelight = 0;
@@ -74,7 +150,12 @@ async function start() {
       slider.value = h; sinceRelight += dt;
       if (sinceRelight > 0.25) { sinceRelight = 0; setTime(h); }
     }
-    player.update(dt, input, room.solids);
+    player.update(dt, talk.open ? NO_INPUT : input, room.solids);
+    talk.update(dt);
+    near = talk.open ? null : findNear();
+    far = Math.max(0, far - dt);
+    actBtn.classList.toggle('ready', talk.open || !!near);
+    if (near) say(`${near.name}: tap it or press E`); else if (!far) say('');
 
     // sky behind the window glass
     const T = light.state, [fx, fy, fw, fh] = room.window.frame;
@@ -98,8 +179,18 @@ async function start() {
     const id = ox.getImageData(0, 0, W, H);
     light.apply(id);
     ctx.putImageData(id, 0, 0);
-    ctx.drawImage(room.img.emissive, 0, 0);
-    if (light.lampOn > 0) { ctx.globalAlpha = light.lampOn; ctx.drawImage(room.img.emissiveLamp, 0, 0); ctx.globalAlpha = 1; }
+    gx.clearRect(0, 0, W, H);
+    gx.drawImage(room.img.emissive, 0, 0);
+    if (light.lampOn > 0) { gx.globalAlpha = light.lampOn; gx.drawImage(room.img.emissiveLamp, 0, 0); gx.globalAlpha = 1; }
+    gx.globalCompositeOperation = 'destination-out';
+    player.draw(gx, sheet);
+    gx.globalCompositeOperation = 'source-over';
+    ctx.drawImage(glow, 0, 0);
+    if (near) { // small bouncing arrow over the thing you can look at
+      const [a, b, w] = near.rect, cx = Math.round(a + w / 2), y = b - 9 + Math.round(Math.sin(now / 180));
+      ctx.fillStyle = '#2a1830'; ctx.fillRect(cx - 4, y - 1, 9, 4); ctx.fillRect(cx - 3, y + 3, 7, 1); ctx.fillRect(cx - 2, y + 4, 5, 1); ctx.fillRect(cx - 1, y + 5, 3, 1);
+      ctx.fillStyle = '#ffe48a'; ctx.fillRect(cx - 3, y, 7, 2); ctx.fillRect(cx - 2, y + 2, 5, 1); ctx.fillRect(cx - 1, y + 3, 3, 1); ctx.fillRect(cx, y + 4, 1, 1);
+    }
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);

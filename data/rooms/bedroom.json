@@ -36,6 +36,9 @@
     { "name": "chair", "image": "assets/rooms/bedroom/occ_chair.png", "x": 151, "y": 61, "baseline": 85 },
     { "name": "pack", "image": "assets/rooms/bedroom/occ_pack.png", "x": 159, "y": 132, "baseline": 156 }
   ],
+  "interactables": [
+    { "scene": "lava_lamp", "name": "Lava lamp", "rect": [46, 35, 9, 18], "reach": [44, 58, 42, 26] }
+  ],
   "lights": [
     { "name": "tv", "x": 130, "y": 42, "r": 38, "color": [0.5, 0.65, 1], "intensity": 0.9 },
     { "name": "monitor", "x": 157, "y": 35, "r": 26, "color": [0.45, 0.95, 0.95], "intensity": 0.75 },

@@ -1,6 +1,6 @@
-// Time of day: keyframes for ambient light, sun, and sky. Hours are game hours (8 = 8 AM, 21 = 9 PM).
+// Time of day: keyframes for ambient light, sun, and sky. Hours are game hours (8 = 8 AM, 23 = 11 PM).
 export const DAY_START = 8;
-export const DAY_END = 21;
+export const DAY_END = 23;
 
 const KEYS = [
   { h: 8,    amb: [0.93, 0.94, 1.02], sun: [1, 0.93, 0.74], si: 0.55, s: 0.95,  k: 1.55, sky: ['#93c8ee', '#f7dcc0'] },
@@ -9,6 +9,7 @@ const KEYS = [
   { h: 18.5, amb: [0.66, 0.57, 0.78], sun: [1, 0.55, 0.5],  si: 0.2,  s: -1.4,  k: 2.4,  sky: ['#43417e', '#f08a6a'] },
   { h: 20,   amb: [0.44, 0.41, 0.64], sun: [0, 0, 0],       si: 0,    s: -1.4,  k: 2.4,  sky: ['#15193f', '#2e2b62'] },
   { h: 21,   amb: [0.4, 0.38, 0.6],   sun: [0, 0, 0],       si: 0,    s: -1.4,  k: 2.4,  sky: ['#0f1235', '#24234f'] },
+  { h: 23,   amb: [0.36, 0.34, 0.56], sun: [0, 0, 0],       si: 0,    s: -1.4,  k: 2.4,  sky: ['#0b0d2a', '#1b1a40'] },
 ];
 
 const hex = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16));
@@ -29,8 +30,8 @@ export function sampleTime(h) {
 }
 
 export function clockLabel(h) {
-  const hh = Math.floor(h);
-  const mm = (Math.round(((h - hh) * 60) / 5) * 5) % 60;
+  const total = Math.floor((h * 60 + 0.01) / 5) * 5; // shown in 5-minute steps
+  const hh = Math.floor(total / 60), mm = total % 60;
   const h12 = ((hh + 11) % 12) + 1;
   return `${h12}:${String(mm).padStart(2, '0')} ${hh < 12 ? 'AM' : 'PM'}`;
 }

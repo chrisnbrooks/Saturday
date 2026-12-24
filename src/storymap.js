@@ -42,6 +42,8 @@ async function main() {
   async function draw() {
     const only = sel.value || null;
     history.replaceState(null, '', only ? `#${only}` : location.pathname);
+    $('play').hidden = !only;
+    if (only) $('play').href = `index.html?scene=${encodeURIComponent(only)}`;
     const shown = only ? scenes.filter((s) => s.id === only) : scenes;
     const choices = shown.reduce((c, s) => c + s.nodes.filter((x) => x.kind === 'choice').length, 0);
     const mins = shown.reduce((m, s) => m + (s.minutes || 0), 0);
