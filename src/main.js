@@ -111,15 +111,42 @@ async function start() {
     });
   }
 
+  // If you're standing in front of the thing you're looking at, step aside first so it stays visible
+  let stepping = null; // { o, time } while walking to o.stand
+  function look(o) {
+    const [x, y, w, h] = o.rect;
+    const covered = player.x < x + w && player.x + 20 > x && player.y < y + h && player.y + 40 > y;
+    if (o.stand && covered) stepping = { o, time: 0 };
+    else play(o.scene);
+  }
+
+  function stepAside(dt) {
+    const { x, y, dir } = stepping.o.stand;
+    const dx = x === undefined ? 0 : x - 10 - player.x, dy = y === undefined ? 0 : y - 37 - player.y;
+    stepping.time += dt;
+    // Close enough, or something is in the way: stop here, face the object and start
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < 2 || stepping.time > 1.5) {
+      const { scene } = stepping.o;
+      stepping = null;
+      player.update(dt, NO_INPUT, room.solids);
+      player.dir = dir;
+      return play(scene);
+    }
+    const go = Math.abs(dx) >= 2 ? (dx < 0 ? 'left' : 'right') : (dy < 0 ? 'up' : 'down');
+    player.update(dt, new Set([go]), room.solids);
+  }
+
   function act() {
+    if (stepping) return;
     if (talk.open) talk.advance();
-    else if (near) play(near.scene);
+    else if (near) look(near);
   }
   actBtn.addEventListener('click', act);
 
   // Tap or click an object directly
   let far = 0;
   canvas.addEventListener('click', (e) => {
+    if (stepping) return;
     if (talk.open) return talk.advance();
     const r = canvas.getBoundingClientRect();
     const x = ((e.clientX - r.left) / r.width) * W, y = ((e.clientY - r.top) / r.height) * H;
@@ -127,7 +154,7 @@ async function start() {
     const o = (room.interactables || []).find(({ rect: [a, b, w, h] }) => x >= a - PAD && x <= a + w + PAD && y >= b - PAD && y <= b + h + PAD);
     if (!o) return;
     const [a, b, w, h] = o.reach, fx = player.x + 10, fy = player.y + 37;
-    if (fx >= a && fx <= a + w && fy >= b && fy <= b + h) play(o.scene);
+    if (fx >= a && fx <= a + w && fy >= b && fy <= b + h) look(o);
     else { far = 2; say(`${o.name}: walk closer`); }
   });
 
@@ -150,9 +177,10 @@ async function start() {
       slider.value = h; sinceRelight += dt;
       if (sinceRelight > 0.25) { sinceRelight = 0; setTime(h); }
     }
-    player.update(dt, talk.open ? NO_INPUT : input, room.solids);
+    if (stepping) stepAside(dt);
+    else player.update(dt, talk.open ? NO_INPUT : input, room.solids);
     talk.update(dt);
-    near = talk.open ? null : findNear();
+    near = talk.open || stepping ? null : findNear();
     far = Math.max(0, far - dt);
     actBtn.classList.toggle('ready', talk.open || !!near);
     if (near) say(`${near.name}: tap it or press E`); else if (!far) say('');

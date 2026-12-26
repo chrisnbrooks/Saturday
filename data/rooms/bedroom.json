@@ -37,7 +37,7 @@
     { "name": "pack", "image": "assets/rooms/bedroom/occ_pack.png", "x": 159, "y": 132, "baseline": 156 }
   ],
   "interactables": [
-    { "scene": "lava_lamp", "name": "Lava lamp", "rect": [46, 35, 9, 18], "reach": [44, 58, 42, 26] }
+    { "scene": "lava_lamp", "name": "Lava lamp", "rect": [46, 35, 9, 18], "reach": [44, 58, 42, 26], "stand": { "x": 69, "dir": "left" } }
   ],
   "lights": [
     { "name": "tv", "x": 130, "y": 42, "r": 38, "color": [0.5, 0.65, 1], "intensity": 0.9 },

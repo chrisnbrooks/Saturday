@@ -25,7 +25,8 @@ dialogue and descriptions, and Claude builds everything else. Explain technical 
   `src/dialogue.js` is the text box. `# minutes: N` tags are added up and spent when the scene ends.
   Speaker names must be in `content/cast.json`. The game sets the ink variable `hour` when a scene starts.
   Things to look at are listed under `interactables` in the room JSON (`scene` = ink knot, `rect` = the
-  object, `reach` = where the player's feet must be). `index.html?scene=<knot>` starts any scene directly.
+  object, `reach` = where the player's feet must be, optional `stand` = where the feet step to, `x` and/or `y`,
+  plus `dir` to face, when the player would otherwise cover the object). `index.html?scene=<knot>` starts any scene directly.
   After changing ink, run `node tools/check_ink.mjs`. `*` choices are used up for the day; use `+` in scenes
   that can be replayed.
 - **Names:** Henry is the neighbor (older notes and chats only say "the neighbor").
