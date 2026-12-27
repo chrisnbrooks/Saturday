@@ -29,7 +29,8 @@ dialogue and descriptions, and Claude builds everything else. Explain technical 
   plus `dir` to face, when the player would otherwise cover the object). `index.html?scene=<knot>` starts any scene directly.
   After changing ink, run `node tools/check_ink.mjs`. `*` choices are used up for the day; use `+` in scenes
   that can be replayed.
-- **Names:** Henry is the neighbor (older notes and chats only say "the neighbor").
+- **Names:** The player character is Patrick, "Pat" in the text box (`Pat:` lines); Henry calls him Patrick. His sister is
+  Lauren. Henry is the neighbor (older notes and chats only say "the neighbor").
 - **Known change for later:** remove the computer from the bedroom art (`tools/art/bedroom.py`, plus the
   "monitor" light in `bedroom.json`) and replace it with something Christopher picks. The family computer is
   in the office. Don't make the bedroom one interactable.
