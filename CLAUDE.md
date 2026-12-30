@@ -22,7 +22,7 @@ dialogue and descriptions, and Claude builds everything else. Explain technical 
 - **Story map:** `storymap.html` + `src/inkmap.js` parse the ink source (not compiled JSON) into a Mermaid
   flowchart (Mermaid loads from jsdelivr). When adding new ink syntax, check the map still draws it.
 - **Playing scenes:** `src/story.js` joins all .ink files into one story and runs it (no page code);
-  `src/dialogue.js` is the text box. `# minutes: N` tags are added up and spent when the scene ends;
+  `src/dialogue.js` is the text box. `# minutes: N` tags are what each part costs (see Clock);
   a scene whose parts have their own minutes puts `# total: N` at the top (for the map and checker only).
   Speaker names must be in `content/cast.json`. The game sets the ink variable `hour` when a scene starts.
   Things to look at are listed under `interactables` in the room JSON (`scene` = ink knot, `rect` = the
@@ -30,6 +30,9 @@ dialogue and descriptions, and Claude builds everything else. Explain technical 
   plus `dir` to face, when the player would otherwise cover the object). `index.html?scene=<knot>` starts any scene directly.
   After changing ink, run `node tools/check_ink.mjs`. `*` choices are used up for the day; use `+` in scenes
   that can be replayed.
+- **Clock:** `src/clock.js`. It always moves: 15 game minutes per real minute while walking or standing still. In a
+  scene it spends each part's `# minutes: N` at that same pace, then waits; leftovers catch up quickly at the next part
+  or the end, so reading speed never changes the cost. It stops when the page loses focus and at 11 PM.
 - **Names:** The player character is Patrick, "Pat" in the text box (`Pat:` lines); Henry calls him Patrick. His sister is
   Lauren. Henry is the neighbor (older notes and chats only say "the neighbor").
 - **Known change for later:** remove the computer from the bedroom art (`tools/art/bedroom.py`, plus the

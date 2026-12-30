@@ -5,6 +5,7 @@ import { Player } from './player.js';
 import { createInput } from './input.js';
 import { loadScript } from './story.js';
 import { Dialogue } from './dialogue.js';
+import { Clock } from './clock.js';
 import { DAY_START, DAY_END, clockLabel } from './timeofday.js';
 
 const PLAY_SECONDS = 60; // "▶ Day" plays the whole day in about a minute (the real day will be ~60 minutes)
@@ -57,25 +58,32 @@ async function start() {
   slider.min = DAY_START; slider.max = DAY_END; slider.step = 'any';
   const presets = [['Morning', 8.5], ['Noon', 12], ['Afternoon', 16], ['Dusk', 18.5], ['Night', 20.5]];
   chips.innerHTML = presets.map(([n, h]) => `<button data-h="${h}">${n}</button>`).join('');
-  let playing = false;
+  let playing = false, dragging = false, lit = null;
+  const time = new Clock(+slider.value);
   const setTime = (h) => {
-    light.build(h);
+    light.build(h); lit = Math.floor(h * 60);
     clock.textContent = clockLabel(h);
     chips.querySelectorAll('button').forEach((b) => b.classList.toggle('on', Math.abs(+b.dataset.h - h) < 0.3));
   };
   chips.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => {
-    slider.value = b.dataset.h; playing = false; playBtn.classList.remove('on'); setTime(+slider.value);
+    slider.value = b.dataset.h; time.set(+b.dataset.h); playing = false; playBtn.classList.remove('on'); setTime(time.hour);
   }));
   playBtn.addEventListener('click', () => {
     playing = !playing; playBtn.classList.toggle('on', playing);
-    if (playing && +slider.value >= DAY_END - 0.1) slider.value = DAY_START;
+    if (playing && time.hour >= DAY_END - 0.1) time.set(DAY_START);
   });
-  slider.addEventListener('input', () => setTime(+slider.value));
-  setTime(+slider.value);
+  slider.addEventListener('input', () => { time.set(+slider.value); setTime(time.hour); });
+  slider.addEventListener('pointerdown', () => { dragging = true; });
+  for (const t of ['pointerup', 'pointercancel']) addEventListener(t, () => { dragging = false; });
+  setTime(time.hour);
+
+  // The clock stops while you're in another app or tab
+  let away = false;
+  addEventListener('blur', () => { away = true; });
+  for (const t of ['focus', 'pointerdown', 'keydown']) addEventListener(t, () => { away = false; });
 
   // --- things you can look at (listed in the room file under "interactables") ---
   const prompt = document.getElementById('prompt');
-  const spent = document.getElementById('spent');
   const actBtn = document.getElementById('act');
   let near = null, promptText = '';
   const say = (t) => { if (t !== promptText) { promptText = t; prompt.textContent = t; } };
@@ -99,15 +107,10 @@ async function start() {
     playing = false; playBtn.classList.remove('on');
     document.activeElement?.blur();
     talk.start(scene, {
-      vars: { hour: +slider.value },
+      vars: { hour: time.settled },
       atTop: player.feetY > H * 0.62,
-      onEnd: (minutes) => {
-        if (!minutes) return;
-        slider.value = Math.min(DAY_END, +slider.value + minutes / 60);
-        setTime(+slider.value);
-        spent.textContent = `+${minutes} min`;
-        spent.classList.remove('show'); void spent.offsetWidth; spent.classList.add('show');
-      },
+      onMinutes: (n) => time.startPart(n),
+      onEnd: () => time.endTalk(),
     });
   }
 
@@ -178,10 +181,13 @@ async function start() {
   function frame(now) {
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
     if (playing) {
-      let h = +slider.value + (dt * (DAY_END - DAY_START)) / PLAY_SECONDS;
+      let h = time.hour + (dt * (DAY_END - DAY_START)) / PLAY_SECONDS;
       if (h >= DAY_END) { h = DAY_END; playing = false; playBtn.classList.remove('on'); }
-      slider.value = h; sinceRelight += dt;
+      time.set(h); slider.value = h; sinceRelight += dt;
       if (sinceRelight > 0.25) { sinceRelight = 0; setTime(h); }
+    } else if (!away && !dragging) {
+      time.update(dt, talk.open);
+      if (Math.floor(time.hour * 60) !== lit) { slider.value = time.hour; setTime(time.hour); } // once per game minute
     }
     if (stepping) stepAside(dt);
     else player.update(dt, talk.open ? NO_INPUT : input, room.solids);

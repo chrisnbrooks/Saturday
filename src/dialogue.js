@@ -12,9 +12,9 @@ export class Dialogue {
     });
   }
 
-  start(scene, { vars = {}, atTop = false, onEnd = () => {} } = {}) {
+  start(scene, { vars = {}, atTop = false, onMinutes = () => {}, onEnd = () => {} } = {}) {
     this.script.begin(scene, vars);
-    this.onEnd = onEnd;
+    this.onMinutes = onMinutes; this.onEnd = onEnd; this.counted = 0;
     this.open = true; this.choices = null;
     this.box.classList.toggle('top', atTop);
     this.box.hidden = false;
@@ -23,6 +23,8 @@ export class Dialogue {
 
   show() {
     const item = this.script.next();
+    // A new part of the scene with its own cost just started
+    if (this.script.minutes > this.counted) { this.onMinutes(this.script.minutes - this.counted); this.counted = this.script.minutes; }
     if (!item) return this.close();
     if (item.choices) return this.showChoices(item.choices);
     this.choices = null;
