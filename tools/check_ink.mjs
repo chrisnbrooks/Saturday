@@ -26,5 +26,8 @@ for (const scene of sources.flatMap((s) => parseInk(s.text, s.file))) {
       costs.add(script.minutes);
     }
   }
-  console.log(`ok  ${scene.id} (${scene.file}) costs ${[...costs].sort((a, b) => a - b).join(' or ')} min${once ? ' · can only be played once a day' : ''}`);
+  const list = [...costs].sort((a, b) => a - b);
+  const cost = list.length > 4 ? `${list[0]} to ${list.at(-1)}` : list.join(' or ');
+  if (scene.upTo && list.at(-1) > scene.minutes) { console.error(`${scene.id} can cost ${list.at(-1)} min, but says total ${scene.minutes}`); process.exitCode = 1; }
+  console.log(`ok  ${scene.id} (${scene.file}) costs ${cost} min${once ? ' · can only be played once a day' : ''}`);
 }

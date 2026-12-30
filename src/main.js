@@ -161,7 +161,13 @@ async function start() {
   // storymap.html links here with ?scene=name to try a scene in the game
   const preview = new URLSearchParams(location.search).get('scene');
   if (preview) {
-    if (script.has(preview)) play(preview);
+    // Trying out a scene: "Talk again" replays it as if you walked away and came back; "Start over" is a new day
+    if (script.has(preview)) {
+      document.getElementById('preview').hidden = false;
+      document.getElementById('again').addEventListener('click', () => { if (!talk.open && !stepping) play(preview); });
+      document.getElementById('restart').addEventListener('click', () => location.reload());
+      play(preview);
+    }
     else document.getElementById('status').textContent = `No scene called "${preview}"`;
   }
 

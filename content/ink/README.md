@@ -16,7 +16,7 @@ The official tutorial is [Writing with ink](https://github.com/inkle/ink/blob/ma
 
 ## Story map
 
-`storymap.html` (linked from the game page) draws every scene listed in `files.json` as a flowchart: lines, choices, where branches rejoin, jumps to other scenes, and each scene's minutes. Add new `.ink` files to `files.json` so they show up. `_example.ink` is placeholder text only; delete it once the first real scene exists.
+`storymap.html` (linked from the game page) draws every scene listed in `files.json` as a flowchart: lines, choices, where branches rejoin, jumps to other scenes, and each scene's minutes. Add new `.ink` files to `files.json` so they show up.
 
 The game reads these files directly through [inkjs](https://github.com/y-lohse/inkjs), so a pushed change shows up in the build with no extra step. Claude handles wiring scenes into the game.
 

@@ -23,8 +23,9 @@ function choiceLabel(body) {
   s = s.replace(/^\s*\{([^}]*)\}\s*/g, (_, c) => { cond.push(c.trim()); return ''; });
   const divert = s.match(/->\s*([\w.]+)\s*$/);
   if (divert) s = s.slice(0, divert.index);
+  s = s.replace(/\\\[/g, '\u0001').replace(/\\\]/g, '\u0002');   // \[ and \] are brackets the player sees
   const m = s.match(/^(.*?)\[(.*?)\](.*)$/);
-  const label = m ? (m[1] + m[2]).trim() : s.trim();
+  const label = (m ? (m[1] + m[2]).trim() : s.trim()).replace(/\u0001/g, '[').replace(/\u0002/g, ']');
   return { label: clean(label), cond, divert: divert ? divert[1] : null };
 }
 
@@ -106,6 +107,8 @@ export function parseInk(source, file = '') {
       scene.minutes = +t.match(/minutes:\s*(\d+)/)[1];
       continue;
     }
+
+    if ((m = t.match(/^#\s*total:\s*(\d+)/))) { scene.minutes = +m[1]; scene.upTo = true; continue; }
 
     // Conditional blocks: each "- condition: text" is one version of the text; "}" rejoins them
     if (cond) {
@@ -214,7 +217,7 @@ export function toMermaid(scenes, all, only = null) {
   const extern = new Map();
   let endCount = 0;
   for (const sc of show) {
-    const mins = sc.minutes != null ? ` · ${sc.minutes} min` : ' · no time set';
+    const mins = sc.minutes != null ? ` · ${sc.upTo ? 'up to ' : ''}${sc.minutes} min` : ' · no time set';
     out.push(`  subgraph ${sc.id}_box["${esc(sc.title + mins)}"]`, '    direction TB');
     for (const n of sc.nodes) {
       if (n.kind === 'text') {
